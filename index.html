@@ -36,6 +36,8 @@ section[hidden]{display:none!important}
 #prof a{color:var(--ink)}
 .chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
 .chk input{width:26px;height:26px;min-height:0;flex:none;accent-color:var(--pink)}
+#gate{border:0;border-radius:24px;padding:clamp(20px,4vw,36px);width:min(520px,calc(100% - 32px));color:var(--ink);background:#fff}#gate::backdrop{background:var(--sun)}
+#gMsg{font-weight:800;color:#b01f48;min-height:26px;margin:0}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 44px;align-items:start}
 .big{font-size:clamp(23px,3vw,30px);font-weight:700;line-height:1.25}
@@ -200,6 +202,7 @@ form{display:grid;gap:12px}
   </div>
   <div class="panel">
    <h3>Nossa família</h3>
+   <p><button id="gOpen">Usar o código da família</button></p>
    <p id="sample"><small>Estes nomes são exemplos. Eles somem quando você adicionar a primeira pessoa.</small></p>
    <ul class="fam" id="fam"></ul>
    <form id="form" autocomplete="off">
@@ -227,6 +230,16 @@ form{display:grid;gap:12px}
  </div>
 </div></section>
 
+<dialog id="gate" aria-labelledby="gT">
+ <form id="gForm" autocomplete="off">
+  <h2 id="gT">Código da família</h2>
+  <p>Digite o código para ver os nomes e os aniversários da família. Só precisa fazer isso uma vez neste aparelho.</p>
+  <div><label for="code">Código de acesso</label><input id="code" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="xxxx-xxxx-xxxx"></div>
+  <p id="gMsg" role="alert"></p>
+  <div class="row"><button class="go" id="gGo">Entrar</button><button type="button" id="gNo">Brincar com nomes de exemplo</button></div>
+ </form>
+</dialog>
+
 <script>
 {
 const $=i=>document.getElementById(i), $$=s=>[...document.querySelectorAll(s)];
@@ -251,7 +264,7 @@ function adopt(o){
  if(!o||!Array.isArray(o.people))return;
  const own=o.people.filter(p=>!p.ex);
  S.people=own.length?own:o.people;
- S.level=o.level|0;S.cur=o.cur}
+ S.level=o.level|0;S.cur=o.cur;S.g=o.g}
 try{adopt(JSON.parse(localStorage.getItem(KEY)))}catch{}
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{$('priv').textContent='Este navegador não guarda os nomes e as estrelas: eles somem ao fechar a página.'}};
 
@@ -448,6 +461,28 @@ $('next').onclick=()=>{
  const n=R.s.filter(Boolean).length;$('opts').innerHTML='';$('qN').textContent='Fim do desafio';$('qT').textContent=`Você ganhou ${pl(n,'estrela','estrelas')} de 5.`;
  $('fb').textContent=n===5?'Acertou tudo de primeira! Que tal o próximo nível?':'Jogue de novo para ganhar mais estrelas.';$('next').textContent='Jogar de novo'};
 
+// ---------- código da família ----------
+// Os dados estão criptografados (AES-256-GCM, chave PBKDF2). Sem o código, não dá para ler.
+const COFRE={"s":"x2eB5hTn8cmcbtCXm8COyQ==","iv":"x6ckPY5GMY5KKyNN","d":"CaovG2FbpBj/L54ZkFXJw6zzGxVgZpeKYaCwjpW3QnnCQocIsuhPYWGCxaYe6aqxs/gmpye6YAicER1c0adLCw8CBwY0tdhJvjFrz8tMfBEHqyVkBvbqn+lD1+kdB0OkHzZy/I14/dU+gcCxAcvQsxIcsT1NSU1te2ktD91uDlsomMZWVOqyQQ8ffS5Xg3XG/mA6HWLVy2Wi+VhAHcITm9jjCkxG28kE979vxE8w5W8yYLKHh9slfXJIkkZFLD+S7jyMx9YkFctpjbG5ONLnjaTiAOp1OVAc+xRRiXkfVtjX/cDZpsQUb5SAcgu0/lpP4xUCuJSKo+i7Xr/YxQGPTuxNca2N0/MmbFCToXeBGd8uo0kUVSn8eaflWcDtgc/xOwKnxYARyVPz2o7NRW11Hs5lYTMP5mRSJstqsAklA4YqW2kjT0nrdPGEiv+NAb3bXHmbwIQChXGEeg1bVqB6Y2B2G3WD+TOy1L7Plzzj8ZUa+Bo9nXkMnv8YO/wQ6RmLDC5XAdzvL4a8zlIirKlVWj1lvURScIKOMycOdyHL/qIgZRm5UKrDyI1UwPI="};
+const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function abrir(code){
+ const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(code.toLowerCase().replace(/[^a-z0-9]/g,'')),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(COFRE.s),iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(COFRE.iv)},key,b64(COFRE.d))))}
+const real=()=>S.people.some(p=>!p.ex);
+const gate=()=>{$('code').value='';$('gMsg').textContent='';$('gate').showModal()};
+$('gOpen').onclick=gate;
+$('gNo').onclick=()=>$('gate').close();
+$('gate').onclose=()=>{S.g=1;keep()};
+$('gForm').onsubmit=async e=>{e.preventDefault();if(!$('code').value.trim())return;
+ $('gGo').disabled=true;$('gMsg').textContent='Abrindo…';
+ try{const f=await abrir($('code').value),own=S.people.filter(p=>!p.ex);
+  // quem já estava cadastrado mantém nível e estrelas
+  S.people=[...f.map(p=>own.find(o=>o.n===p.n)||p),...own.filter(o=>!f.some(p=>p.n===o.n))];
+  pid=S.people[0].id;reset();redraw();keep();$('gate').close()}
+ catch{$('gMsg').textContent=window.crypto?.subtle?'Código incorreto. Confira e tente de novo.':'Este navegador não consegue abrir o código. Use o link que começa com https.'}
+ $('gGo').disabled=false};
+
 // ---------- telas ----------
 const V=['dia','semana','mes','ano','idades','desafio'];
 function route(){const v=V.includes(location.hash.slice(1))?location.hash.slice(1):'dia';stop();synth?.cancel();
@@ -458,7 +493,7 @@ function boot(d){
  day(9);dayN();week();redraw();start();
  if(d?.R&&d.S?.cur===S.cur){R=d.R;if(R.i<5&&!R.done)ask();else start()}
  if(d?.f){$('nome').value=d.f[0];$('nasc').value=d.f[1];$('joga').checked=!!d.f[2];if(d.edit){edit=d.edit;$('save').textContent='Salvar mudança';$('cancel').hidden=false}}
- keep();route()}
+ keep();route();if(!S.g&&!real())gate()}
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({S,days,R,edit,f:[$('nome').value,$('nasc').value,$('joga').checked]}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
