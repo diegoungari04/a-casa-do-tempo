@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>A casa do tempo</title>
+<meta name="claude:search" content="Jogo educativo em português para crianças aprenderem sobre o tempo: partes do dia, dias da semana, calendário, meses, estações do ano e idades. A criança move o sol, explora um trem da semana, uma roda do ano e um bolo de aniversário, e responde a desafios em três níveis. Cada criança tem um perfil com nível e estrelas próprios. Visual de livro ilustrado, com céu, casinha e cores vivas.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--ink:#1d2a57;--sky:#8ad4f7;--sun:#ffd447;--pink:#d92f5c;--line:#1d2a5726}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--sky);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+h1,h2,h3,button,.big{font-family:"Baloo 2",Nunito,system-ui,sans-serif}
+h1{font-size:28px;line-height:1.05;margin:0;font-weight:800}
+h2{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 6px;font-weight:800}
+h3{font-size:23px;line-height:1.2;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+header{background:#fff;padding:12px max(16px,4vw);display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:var(--ink);text-decoration:none;font:700 17px/1 "Baloo 2",Nunito,sans-serif;padding:14px 14px 12px;border-radius:14px}
+nav a:hover{background:#e6f5fd}
+nav a[aria-current]{background:var(--ink);color:#fff}
+button{font-size:18px;font-weight:700;line-height:1.1;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:14px;min-height:46px;padding:10px 18px;cursor:pointer}
+button:hover{background:#fff3c2}
+button.go{background:var(--pink);color:#fff;border-color:var(--pink)}
+button.go:hover{background:#b9214a}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+:focus-visible{outline:4px solid var(--pink);outline-offset:2px}
+header{flex:none}section{flex:1 0 auto;scroll-margin-top:300px}
+section[hidden]{display:none!important}
+.in{max-width:1160px;margin:0 auto;padding:clamp(20px,3.5vw,44px) max(16px,4vw)}
+#prof{flex:none;background:#fff;border-top:2px solid var(--line);padding:8px max(16px,4vw);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:800}
+#prof button{display:inline-flex;align-items:center;gap:6px;overflow-wrap:anywhere}
+#prof svg{width:24px;height:24px;flex:none}
+#prof a{color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.chk input{width:26px;height:26px;min-height:0;flex:none;accent-color:var(--pink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 44px;align-items:start}
+.big{font-size:clamp(23px,3vw,30px);font-weight:700;line-height:1.25}
+.panel{background:#fff;border-radius:24px;padding:clamp(16px,2.5vw,28px)}
+input{font:700 17px Nunito,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px;min-height:48px;padding:8px 12px;width:100%}
+input[type=range]{accent-color:var(--pink);border:0;padding:0;background:none}
+label{font-weight:800;display:block}
+small{font-size:14px}
+
+#dia{background:#fff;display:flex;flex-direction:column}
+#scene{display:block;width:100%;height:clamp(250px,42vw,440px)}
+#semana{background:var(--sun)}
+.train{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:24px 0}
+.train button{min-height:112px;border:0;border-radius:18px 18px 8px 8px;padding:10px 4px;position:relative;font-size:clamp(17px,2vw,22px);margin-bottom:16px}
+.train button::before,.train button::after{content:"";position:absolute;bottom:-14px;width:24px;height:24px;border-radius:50%;background:var(--ink);border:6px solid #fff}
+.train button::before{left:14%}.train button::after{right:14%}
+.train .fds{background:var(--sky)}
+.train small{display:block;min-height:20px;font-family:Nunito}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.three div{background:#fff;border-radius:18px;padding:16px;text-align:center}
+.three div:nth-child(2){background:var(--ink);color:#fff}
+.three b{display:block;font:700 clamp(17px,2.8vw,28px)/1.2 "Baloo 2",sans-serif}
+
+#mes{background:var(--sky)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal span{font-weight:800;font-size:14px}
+.cal button{padding:4px 0;min-height:50px;border:2px solid transparent;background:#eaf7fe;position:relative}
+.cal button.past{background:#fff;color:#5b6588}
+.cal button.now{background:var(--sun)}
+.cal button.mark::after{content:"";position:absolute;bottom:5px;left:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:var(--pink)}
+.cal button[aria-pressed=true]{background:var(--ink);color:#fff}
+.cal button.now[aria-pressed=true]{background:var(--sun);color:var(--ink);border-color:var(--ink)}
+.calhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.calhead h3{margin:0;text-align:center}
+
+#ano{background:#ffb39c}
+#wheel{width:100%;max-width:500px;display:block;margin:auto}
+#wheel g{cursor:pointer}#wheel g:focus{outline:none}#wheel g:focus-visible path{stroke:var(--pink);stroke-width:7}
+.eq{list-style:none;padding:0;margin:20px 0 0}
+.eq li{display:flex;justify-content:space-between;gap:12px;border-top:2px solid var(--line);padding:9px 0;font-weight:800}
+
+#idades{background:#a9e3d3}
+#cake{display:block;width:100%;max-width:430px;margin:auto}
+.who{margin:18px 0 22px}
+.bar{display:grid;grid-template-columns:minmax(64px,110px) 1fr;gap:10px;align-items:center;margin:8px 0;font-weight:800;overflow-wrap:anywhere}
+.bar div{display:flex;gap:8px;align-items:center;min-height:36px}
+.bar i{flex:none;height:32px;background:var(--sun);border-radius:6px}
+.bar b{white-space:nowrap}
+.fam{list-style:none;padding:0;margin:14px 0}
+.fam li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:2px solid var(--line);padding:8px 0}
+.fam span{flex:1 1 150px;overflow-wrap:anywhere}
+form{display:grid;gap:12px}
+.wide{margin-top:32px}
+
+#desafio{background:var(--ink);color:#fff}
+#desafio .panel{color:var(--ink);margin-top:20px}
+.lv{margin-top:16px}
+#desafio .lv button[aria-pressed=true]{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:18px 0}
+.opts button{min-height:72px;font-size:21px}
+.opts .ok{background:#bdeccd;border-color:#13683a}.opts .no{background:#eceef4;color:#5b6588;border-color:#aab1c8}
+.stars svg{width:42px;height:42px}
+#fb{min-height:54px;font-weight:800}
+@media(max-width:600px){
+ .train{grid-template-columns:repeat(4,1fr)}.train button{min-height:86px}
+ nav a{padding:13px 10px 11px;font-size:16px}
+ .three{gap:6px}.three div{padding:12px 4px}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>A casa do tempo</h1>
+ <nav aria-label="Atividades">
+  <a href="#dia">Dia</a><a href="#semana">Semana</a><a href="#mes">Mês</a><a href="#ano">Ano</a><a href="#idades">Idades</a><a href="#desafio">Desafio</a>
+ </nav>
+</header>
+<div id="prof" role="group" aria-label="Quem está brincando?"></div>
+
+<section id="dia">
+ <svg id="scene" viewBox="0 0 800 420" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Casinha no campo, com o sol e a lua se movendo no céu">
+  <rect id="skyc" x="-1200" y="-700" width="3200" height="1120"/>
+  <g id="stars" fill="#fff"></g>
+  <g fill="#fff" opacity=".85"><path d="M120 120a22 22 0 0 1 40-14 28 28 0 0 1 50 10 18 18 0 0 1 4 36H118a16 16 0 0 1 2-32"/><path d="M560 84a18 18 0 0 1 34-10 22 22 0 0 1 40 8 14 14 0 0 1 2 28h-76a13 13 0 0 1 0-26"/></g>
+  <g id="sunn"><circle r="62" fill="#ffe89a" opacity=".55"/><circle r="44" fill="#ffd447"/><path d="M-44 0a44 44 0 0 0 88 0 50 36 0 0 1-88 0" fill="#f7b52e"/><circle cx="-14" cy="-6" r="4" fill="#1d2a57"/><circle cx="14" cy="-6" r="4" fill="#1d2a57"/><path d="M-13 8q13 13 26 0" fill="none" stroke="#1d2a57" stroke-width="4" stroke-linecap="round"/></g>
+  <g id="moon"><path d="M12-38a40 40 0 1 0 26 52A32 32 0 0 1 12-38" fill="#fff6d6"/><circle cx="-16" cy="2" r="3.5" fill="#1d2a57"/><path d="M-14 16q8 6 15 0" fill="none" stroke="#1d2a57" stroke-width="3" stroke-linecap="round"/></g>
+  <path d="M-1200 290Q-900 210-620 285T-240 270T0 300Q160 215 330 290T640 262T800 280Q1000 330 1180 270T1560 280T2000 260V420H-1200" fill="#8fd08a"/>
+  <path d="M-1200 330Q-800 280-480 335T0 345Q220 275 450 325T800 318Q1060 290 1300 335T2000 310V420H-1200" fill="#5fb56b"/>
+  <ellipse cx="455" cy="372" rx="130" ry="12" fill="#3f9150"/>
+  <path d="M370 250h150v120H370z" fill="#fff4dc"/><path d="M480 250h40v120h-40z" fill="#ecd9b4"/>
+  <path d="M350 256l95-80 95 80z" fill="#d92f5c"/><path d="M445 176l95 80h-46z" fill="#b01f48"/>
+  <path d="M425 370v-54a20 20 0 0 1 40 0v54z" fill="#1d2a57"/><circle cx="457" cy="344" r="3" fill="#ffd447"/>
+  <g class="win" stroke="#1d2a57" stroke-width="4"><path d="M384 274h30v30h-30zM476 274h30v30h-30z"/><path d="M399 274v30M384 289h30M491 274v30M476 289h30" fill="none"/></g>
+  <path d="M206 290h20v84h-20z" fill="#8a5a3c"/><circle cx="216" cy="250" r="54" fill="#3f9d58"/><path d="M262 222a54 54 0 0 1-88 62q56 8 88-62" fill="#2f8248"/>
+  <g fill="#d92f5c"><circle cx="196" cy="236" r="7"/><circle cx="232" cy="222" r="7"/><circle cx="222" cy="266" r="7"/></g>
+  <path d="M-1200 380Q-600 400 0 392Q300 352 800 388Q1300 410 2000 370V420H-1200" fill="#4aa35a"/>
+  <rect id="shade" x="-1200" y="-700" width="3200" height="1120" fill="#0c1540" pointer-events="none"/>
+  <g id="lit" fill="#ffd447"><path d="M386 276h11v11h-11zM401 276h11v11h-11zM386 291h11v11h-11zM401 291h11v11h-11zM478 276h11v11h-11zM493 276h11v11h-11zM478 291h11v11h-11zM493 291h11v11h-11z"/></g>
+ </svg>
+ <div class="in" style="width:100%">
+  <div class="two">
+   <div><h2 id="dT"></h2><p class="big" id="dP"></p></div>
+   <div>
+    <label for="hour">Mova o sol: <span id="hTxt"></span></label>
+    <input type="range" id="hour" min="0" max="23.5" step="0.5" value="9">
+    <div class="row"><button class="go" id="play">Passar um dia inteiro</button><button data-say="dT,dP">Ouvir</button></div>
+    <p id="dN" style="margin-top:12px" aria-live="polite"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="semana" hidden><div class="in">
+ <h2>O trem da semana</h2>
+ <p>Uma semana tem 7 dias. Toque em um vagão e imagine que hoje é aquele dia.</p>
+ <div class="train" id="train"></div>
+ <div class="three" id="three" aria-live="polite"></div>
+ <p class="big" id="wP"></p>
+ <div class="row"><button id="wNow">Voltar para hoje</button><button data-say="wP">Ouvir</button></div>
+</div></section>
+
+<section id="mes" hidden><div class="in two">
+ <div class="panel">
+  <div class="calhead"><button id="mPrev" aria-label="Mês anterior">←</button><h3 id="mT"></h3><button id="mNext" aria-label="Próximo mês">→</button></div>
+  <div class="cal" id="cal"></div>
+  <p style="margin:12px 0 0"><small>O dia amarelo é hoje. A bolinha rosa mostra aniversário ou data especial.</small></p>
+ </div>
+ <div>
+  <h2 id="mD"></h2>
+  <p class="big" id="mP" aria-live="polite"></p>
+  <p id="mS"></p>
+  <div class="row"><button id="mNow">Ir para hoje</button><button data-say="mD,mP,mS">Ouvir</button></div>
+ </div>
+</div></section>
+
+<section id="ano" hidden><div class="in two">
+ <svg id="wheel" viewBox="-250 -250 500 500" role="group" aria-label="Roda dos 12 meses"></svg>
+ <div>
+  <h2 id="aT"></h2>
+  <p class="big" id="aP" aria-live="polite"></p>
+  <p id="aS"></p>
+  <div class="row"><button id="aPrev">Mês anterior</button><button id="aNext">Próximo mês</button><button data-say="aT,aP,aS">Ouvir</button></div>
+  <ul class="eq"><li><span>1 semana</span><span>7 dias</span></li><li><span>1 mês</span><span>28, 29, 30 ou 31 dias</span></li><li><span>1 ano</span><span>12 meses</span></li><li><span>1 ano em dias</span><span>365 (ou 366 no ano bissexto)</span></li></ul>
+ </div>
+</div></section>
+
+<section id="idades" hidden><div class="in">
+ <h2>Quantos anos cada um tem?</h2>
+ <p>A cada aniversário, a gente completa mais um ano de vida.</p>
+ <div class="row who" id="who"></div>
+ <div class="two">
+  <svg id="cake" viewBox="0 0 400 290" role="img"></svg>
+  <div><p class="big" id="gP" aria-live="polite"></p><p id="gS"></p><button data-say="gP,gS">Ouvir</button></div>
+ </div>
+ <div class="two wide">
+  <div class="panel">
+   <h3>Viagem no tempo</h3>
+   <label for="yr">Idade que cada um completa em <span id="yT"></span></label>
+   <input type="range" id="yr" step="1">
+   <div id="bars"></div>
+   <p id="yP" style="margin-top:14px"></p>
+  </div>
+  <div class="panel">
+   <h3>Nossa família</h3>
+   <p id="sample"><small>Estes nomes são exemplos. Eles somem quando você adicionar a primeira pessoa.</small></p>
+   <ul class="fam" id="fam"></ul>
+   <form id="form" autocomplete="off">
+    <div><label for="nome">Nome</label><input id="nome" maxlength="24" required></div>
+    <div><label for="nasc">Data de nascimento</label><input id="nasc" type="date" min="1900-01-01" required></div>
+    <label class="chk" for="joga"><input type="checkbox" id="joga"> Tem perfil para brincar, com nível e estrelas</label>
+    <div class="row"><button class="go" id="save">Adicionar</button><button type="button" id="cancel" hidden>Cancelar</button></div>
+   </form>
+   <p style="margin:12px 0 0"><small id="priv">Os nomes, níveis e estrelas ficam guardados só neste navegador.</small></p>
+  </div>
+ </div>
+</div></section>
+
+<section id="desafio" hidden><div class="in">
+ <h2 id="qH">Desafio do tempo</h2>
+ <p>São 5 perguntas. Acertar de primeira vale uma estrela. Se errar, leia a dica e tente de novo.</p>
+ <div class="row lv" id="lv"></div>
+ <div class="panel">
+  <div class="stars" id="stz"></div>
+  <p id="qN" style="margin:8px 0"></p>
+  <p class="big" id="qT"></p>
+  <div class="opts" id="opts"></div>
+  <p id="fb" aria-live="polite"></p>
+  <div class="row"><button class="go" id="next" hidden></button><button data-say="qT,fb" id="qSay">Ouvir</button></div>
+ </div>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const DS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const MS=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const cap=s=>s[0].toUpperCase()+s.slice(1), pl=(n,a,b)=>n+' '+(n===1?a:b);
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const num=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5, gap=(a,b)=>num(b)-num(a);
+const dim=(y,m)=>new Date(y,m+1,0).getDate(), leap=y=>dim(y,1)===29;
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const pick=a=>a[Math.floor(Math.random()*a.length)], rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a.at(-1);
+
+// ---------- estado guardado no navegador ----------
+const KEY='casa-do-tempo', Y0=today().getFullYear();
+const S={people:[{id:1,n:'Lia',b:(Y0-7)+'-03-14',ex:1},{id:2,n:'Nina',b:(Y0-4)+'-08-22',ex:1},{id:3,n:'Vovó Rosa',b:(Y0-65)+'-06-05',ex:1}],level:0};
+// Recebe dados guardados (do navegador ou da página aberta antes de uma atualização).
+// Quando existe alguém de verdade no cadastro, os exemplos (ex) são descartados.
+function adopt(o){
+ if(!o||!Array.isArray(o.people))return;
+ const own=o.people.filter(p=>!p.ex);
+ S.people=own.length?own:o.people;
+ S.level=o.level|0;S.cur=o.cur}
+try{adopt(JSON.parse(localStorage.getItem(KEY)))}catch{}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{$('priv').textContent='Este navegador não guarda os nomes e as estrelas: eles somem ao fechar a página.'}};
+
+// ---------- voz ----------
+const synth=window.speechSynthesis;
+for(const b of $$('[data-say]')){if(!synth){b.hidden=true;continue}
+ b.onclick=()=>{synth.cancel();let t=b.dataset.say.split(',').map(i=>$(i).textContent).filter(Boolean).join('. ');
+  if(b.id==='qSay'&&!$('next').hidden===false)t+='. '+$$('#opts button').map(x=>x.textContent).join(', ou ');
+  const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=.9;const v=synth.getVoices().find(v=>/^pt[-_]BR/i.test(v.lang));if(v)u.voice=v;synth.speak(u)}}
+
+// ---------- dia ----------
+const PARTS=[[0,'Madrugada','Está tudo escuro e quietinho. É hora de dormir.'],[6,'Manhã','O sol nasceu! É hora de acordar, tomar café da manhã e escovar os dentes.'],[12,'Tarde','O sol está bem alto. Depois do almoço, dá tempo de brincar e aprender.'],[18,'Noite','O sol foi embora e a lua apareceu. É hora de jantar, tomar banho e ouvir uma história.'],[21,'Noite','Bons sonhos! Depois de dormir, vai chegar um novo dia.']];
+const SKY=[[0,'14204f'],[5,'2b3a7a'],[6.5,'ffb58a'],[8,'8ad4f7'],[16,'7accf3'],[18,'ff9d6e'],[19.5,'35407f'],[24,'14204f']];
+const hex=c=>[0,2,4].map(i=>parseInt(c.slice(i,i+2),16));
+const mix=h=>{let i=0;while(h>SKY[i+1][0])i++;const[a,ca]=SKY[i],[b,cb]=SKY[i+1],t=(h-a)/(b-a),x=hex(ca),y=hex(cb);return`rgb(${x.map((v,k)=>Math.round(v+(y[k]-v)*t))})`};
+let days=0,anim=0;
+$('stars').innerHTML=Array.from({length:130},(_,i)=>`<circle cx="${(i*373)%2000-600}" cy="${(i*67)%275-32}" r="${1.2+i%3*.8}"/>`).join('');
+const orb=(el,t)=>{el.setAttribute('transform',`translate(${80+640*t} ${315-235*Math.sin(Math.PI*t)})`)};
+const setTxt=(i,t)=>{if($(i).textContent!==t)$(i).textContent=t};
+function day(h){
+ const dark=h<5?1:h<7?(7-h)/2:h<17.5?0:h<19.5?(h-17.5)/2:1;
+ $('skyc').setAttribute('fill',mix(h));$('stars').setAttribute('opacity',dark);$('shade').setAttribute('opacity',dark*.36);$('lit').setAttribute('opacity',h>=18&&h<21.5||h>=5.5&&h<6.5?1:0);
+ $$('.win')[0].setAttribute('fill','#bfe8fb');
+ orb($('sunn'),(h-6)/12);orb($('moon'),((h+6)%24)/12);
+ const p=PARTS.findLast(p=>h>=p[0]),H=Math.floor(h);
+ setTxt('dT',p[1]);setTxt('dP',p[2]);
+ setTxt('hTxt',H===0&&h%1===0?'meia-noite':H===12&&h%1===0?'meio-dia':H+(H===1||H===0?' hora':' horas')+(h%1>=.5?' e meia':''));
+}
+const dayN=()=>{$('dN').textContent=days?`Você já viu passar ${pl(days,'dia inteiro','dias inteiros')}. ${days%7===0?'Isso completa '+pl(days/7,'semana','semanas')+'!':'Com mais '+pl(7-days%7,'dia','dias')+', completa uma semana.'}`:'Um dia inteiro tem 24 horas: madrugada, manhã, tarde e noite.'};
+const stop=()=>{cancelAnimationFrame(anim);anim=0;$('play').textContent='Passar um dia inteiro'};
+$('hour').oninput=e=>{stop();day(+e.target.value)};
+$('play').onclick=()=>{
+ if(anim){stop();return}
+ const from=+$('hour').value;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){days++;dayN();return}
+ $('play').textContent='Parar';let t0;
+ const f=t=>{t0??=t;const g=Math.min((t-t0)/12000,1),h=(from+g*24)%24;day(h);$('hour').value=h;
+  if(g<1)anim=requestAnimationFrame(f);else{stop();$('hour').value=from;day(from);days++;dayN()}};
+ anim=requestAnimationFrame(f)};
+
+// ---------- semana ----------
+let wd=today().getDay();
+function week(){
+ const t=today().getDay();
+ $('train').innerHTML=DS.map((d,i)=>`<button data-i="${i}" class="${i%6?'':'fds'}" aria-pressed="${i===wd}">${cap(d.split('-')[0])}<small>${i===t?'é hoje':''}</small></button>`).join('');
+ const y=(wd+6)%7,n=(wd+1)%7;
+ $('three').innerHTML=[['Ontem',y],['Hoje',wd],['Amanhã',n]].map(([a,i])=>`<div>${a}<b>${cap(DS[i].split('-')[0])}</b></div>`).join('');
+ $('wP').textContent=`Se hoje é ${DS[wd]}, ontem foi ${DS[y]} e amanhã será ${DS[n]}. ${wd%6?'É dia de semana.':'É fim de semana!'}`}
+$('train').onclick=e=>{const b=e.target.closest('button');if(b){wd=+b.dataset.i;week();$('train').children[wd].focus()}};
+$('wNow').onclick=()=>{wd=today().getDay();week()};
+
+// ---------- mês ----------
+const FEST=[[1,1,'Ano-Novo'],[4,21,'Tiradentes'],[5,1,'Dia do Trabalho'],[6,24,'São João'],[9,7,'Independência do Brasil'],[10,12,'Dia das Crianças'],[11,2,'Finados'],[11,15,'Proclamação da República'],[11,20,'Dia da Consciência Negra'],[12,25,'Natal'],[12,31,'véspera de Ano-Novo']];
+const same=(a,b)=>num(a)===num(b);
+const special=d=>[...FEST.filter(f=>f[0]===d.getMonth()+1&&f[1]===d.getDate()).map(f=>f[2]),...S.people.filter(p=>{const b=parse(p.b);return d>=b&&same(new Date(d.getFullYear(),b.getMonth(),b.getDate()),d)}).map(p=>same(parse(p.b),d)?'nascimento de '+p.n:'aniversário de '+p.n)];
+let sel=today(),vy=sel.getFullYear(),vm=sel.getMonth();
+function month(){
+ const t=today(),n=dim(vy,vm);$('mT').textContent=cap(MS[vm])+' de '+vy;
+ let h=DS.map(d=>`<span title="${d}">${cap(d.slice(0,3))}</span>`).join('');
+ for(let i=1;i<=n;i++){const d=new Date(vy,vm,i),s=special(d);h+=`<button data-d="${i}" ${i===1?`style="grid-column:${d.getDay()+1}"`:''} class="${d<t?'past':''} ${same(d,t)?'now':''} ${s.length?'mark':''}" aria-pressed="${same(d,sel)}" aria-label="${esc(`${i} de ${MS[vm]}${s.length?', '+lista(s):''}`)}">${i}</button>`}
+ $('cal').innerHTML=h;
+ const g=gap(t,sel),s=special(sel);
+ $('mD').textContent=`${sel.getDate()===1?'1º':sel.getDate()} de ${MS[sel.getMonth()]}`;
+ $('mP').textContent=(g===0?'É hoje! ':g===1?'É amanhã! Falta dormir 1 noite. ':g===-1?'Foi ontem. ':g>0?`Falta dormir ${g} noites para chegar. `:`Já passaram ${-g} dias. `)+`${g>0?'Vai ser':g<0?'Foi':'Hoje é'} ${DS[sel.getDay()]}.`;
+ $('mS').textContent=(s.length?`Data especial: ${lista(s)}. `:'')+`${cap(MS[sel.getMonth()])} de ${sel.getFullYear()} tem ${dim(sel.getFullYear(),sel.getMonth())} dias.`}
+const mv=k=>{const d=new Date(vy,vm+k,1);vy=d.getFullYear();vm=d.getMonth();month()};
+$('mPrev').onclick=()=>mv(-1);$('mNext').onclick=()=>mv(1);
+$('mNow').onclick=()=>{sel=today();vy=sel.getFullYear();vm=sel.getMonth();month()};
+$('cal').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.d;sel=new Date(vy,vm,i);month();$('cal').querySelector(`[data-d="${i}"]`).focus()}};
+
+// ---------- ano ----------
+const EST=['verão','outono','inverno','primavera'],CE=['#ffd447','#f58a4b','#8ad4f7','#8fd08a'];
+let mo=today().getMonth();
+function year(){
+ const P=(r,a)=>[r*Math.sin(a),-r*Math.cos(a)].map(v=>v.toFixed(1)).join(' '),q=Math.PI/6,now=today().getMonth();
+ $('wheel').innerHTML=MS.map((m,i)=>{const a=(i-.5)*q,b=a+q,on=i===mo,R=on?244:225,[x,y]=P(166,i*q).split(' ');
+  return`<g data-i="${i}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${m}"><path d="M${P(98,a)}L${P(R,a)}A${R} ${R} 0 0 1 ${P(R,b)}L${P(98,b)}A98 98 0 0 0 ${P(98,a)}" fill="${on?'#1d2a57':CE[Math.floor(i/3)]}" stroke="#ffb39c" stroke-width="5"/><text x="${x}" y="${+y+3}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="700" font-size="25" fill="${on?'#fff':'#1d2a57'}">${cap(m.slice(0,3))}</text><text x="${x}" y="${+y+23}" text-anchor="middle" font-size="17" font-weight="700" fill="${on?'#fff':'#1d2a57'}">${i===now?'agora':i+1}</text></g>`}).join('')
+  +`<circle r="88" fill="#fff"/><text y="-8" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="44" fill="#1d2a57">${today().getFullYear()}</text><text y="24" text-anchor="middle" font-size="20" font-weight="700" fill="#1d2a57">12 meses</text>`;
+ const s=Math.floor(mo/3),y=today().getFullYear(),muda=mo%3===2;
+ $('aT').textContent=cap(MS[mo]);
+ $('aP').textContent=`É o mês número ${mo+1} do ano e tem ${dim(y,mo)} dias${mo===1?(leap(y)?', porque este ano é bissexto':'. No ano bissexto, tem 29'):''}.`;
+ const f=FEST.filter(f=>f[0]===mo+1).map(f=>`${f[2]} (dia ${f[1]})`),b=S.people.filter(p=>parse(p.b).getMonth()===mo).map(p=>`${p.n} (dia ${parse(p.b).getDate()})`);
+ $('aS').textContent=(muda?`No Brasil, começa no ${EST[s]} e termina ${s===2?'na':'no'} ${EST[(s+1)%4]}. `:`No Brasil, é ${EST[s]}. `).replace('no primavera','na primavera')+(f.length?`Datas: ${lista(f)}. `:'')+(b.length?`Aniversários: ${lista(b)}.`:'')}
+const goM=i=>{mo=(i+12)%12;year()};
+$('wheel').onclick=e=>{const g=e.target.closest('g');if(g)goM(+g.dataset.i)};
+$('wheel').onkeydown=e=>{const g=e.target.closest('g');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goM(+g.dataset.i);$('wheel').children[mo].focus()}};
+$('aPrev').onclick=()=>goM(mo-1);$('aNext').onclick=()=>goM(mo+1);
+
+// ---------- idades ----------
+const bday=(b,y)=>new Date(y,b.getMonth(),b.getDate());
+const age=(b,t)=>t.getFullYear()-b.getFullYear()-(t<bday(b,t.getFullYear())?1:0);
+const nextB=(b,t)=>{const d=bday(b,t.getFullYear());return d>=t?d:bday(b,t.getFullYear()+1)};
+const months=(b,t)=>{let m=(t.getFullYear()-b.getFullYear())*12+t.getMonth()-b.getMonth();if(t.getDate()<b.getDate())m--;return m};
+const ym=m=>{const y=Math.floor(m/12),r=m%12;return lista([y&&pl(y,'ano','anos'),r&&pl(r,'mês','meses')].filter(Boolean))};
+// perfis: quem tem play=true joga com nível (lv) e estrelas (st) próprios
+const kid=b=>age(parse(b),today())<=12, lvOf=b=>{const a=age(parse(b),today());return a<6?0:a<9?1:2};
+const players=()=>S.people.filter(p=>p.play), me=()=>players().find(p=>p.id===S.cur);
+const level=()=>me()?me().lv:S.level;
+function norm(){for(const p of S.people){p.play??=kid(p.b);p.lv??=lvOf(p.b);p.st??=0}if(!me())S.cur=players()[0]?.id}
+function profs(){const P=players();$('prof').innerHTML=P.length?'<span>Quem está brincando?</span>'+P.map(p=>`<button data-id="${p.id}" aria-pressed="${p.id===S.cur}" aria-label="${esc(p.n)}, ${pl(p.st,'estrela','estrelas')}">${esc(p.n)} ${star(1)} ${p.st}</button>`).join(''):'<span>Para guardar estrelas, crie um perfil em <a href="#idades">Idades</a>.</span>';
+ $('qH').textContent=me()?'Desafio do tempo de '+me().n:'Desafio do tempo'}
+$('prof').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=+b.dataset.id;if(id!==S.cur){S.cur=id;pid=id;keep();ages();start()}$('prof').querySelector('[aria-pressed=true]').focus()};
+let pid=S.people[0]?.id,ty=Y0,edit=0;
+function cake(a,n){
+ const flame=(x,y)=>`<path d="M${x} ${y-20}q11 14 0 21q-11-7 0-21" fill="#ffd447" stroke="#f58a4b" stroke-width="3"/>`;
+ let c='';
+ if(a>20){const s=String(a),w=52;c=[...s].map((d,i)=>{const x=200+(i-(s.length-1)/2)*w;return`<text x="${x}" y="118" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="84" fill="#d92f5c">${d}</text>`+flame(x,46)}).join('')}
+ else for(let i=0;i<a;i++){const back=a>10&&i>=10,k=back?a-10:Math.min(a,10),j=back?i-10:i,x=200+(j-(k-1)/2)*24,y=back?46:66;c=(back?`<path d="M${x-4} ${y}h8v70h-8z" fill="#8ad4f7"/>${flame(x,y)}`+c:c+`<path d="M${x-4} ${y}h8v56h-8z" fill="#d92f5c"/>${flame(x,y)}`)}
+ $('cake').setAttribute('aria-label',`Bolo de ${n} com ${pl(a,'vela','velas')}`);
+ $('cake').innerHTML=`<ellipse cx="200" cy="262" rx="186" ry="16" fill="#1d2a57"/><path d="M36 180h328v78H36z" fill="#fff4dc"/><path d="M280 180h84v78h-84z" fill="#ecd9b4"/><path d="M36 180h328v22q-20 26-41 0t-41 0-41 0-41 0-41 0-41 0-41 0-41 0z" fill="#d92f5c"/><path d="M70 114h260v68H70z" fill="#fff"/><path d="M262 114h68v68h-68z" fill="#e3e9f5"/><path d="M70 112h260v18q-16 24-32.500 0t-32.500 0-32.500 0-32.500 0-32.500 0-32.500 0-32.500 0-32.500 0z" fill="#ffd447"/>${c}`}
+function ages(){
+ const t=today(),P=S.people,has=P.length>0;
+ if(!P.some(p=>p.id===pid))pid=P[0]?.id;
+ $('who').innerHTML=P.map(p=>`<button data-id="${p.id}" aria-pressed="${p.id===pid}">${esc(p.n)}</button>`).join('');
+ const p=P.find(p=>p.id===pid);$('cake').style.display=has?'':'none';
+ if(p){const b=parse(p.b),a=age(b,t),nb=nextB(b,t),g=gap(t,nb),m=months(b,t);cake(a,p.n);
+  $('gP').textContent=g===0&&a>0?`Hoje é aniversário de ${p.n}: ${pl(a,'ano','anos')}!`:`${p.n} tem ${a?pl(a,'ano','anos'):m?pl(m,'mês','meses'):pl(gap(b,t),'dia','dias')}.`;
+  $('gS').textContent=`Nasceu em ${b.getDate()===1?'1º':b.getDate()} de ${MS[b.getMonth()]} de ${b.getFullYear()} e já viveu ${pl(gap(b,t),'dia','dias').replace(/^\d+/,n=>(+n).toLocaleString('pt-BR'))}. ${g&&nb>b?`Falta dormir ${pl(g,'noite','noites')} para completar ${pl(nb.getFullYear()-b.getFullYear(),'ano','anos')}.`:''}`}
+ else{$('gP').textContent='Adicione alguém da família para ver o bolo.';$('gS').textContent=''}
+ const ys=P.map(p=>parse(p.b).getFullYear()),lo=Math.min(t.getFullYear()-1,...ys),hi=t.getFullYear()+20;
+ $('yr').min=lo;$('yr').max=hi;ty=Math.max(lo,Math.min(hi,ty));$('yr').value=ty;trip();
+ $('sample').hidden=!P.some(p=>p.ex);
+ $('fam').innerHTML=P.map(p=>`<li><span><b>${esc(p.n)}</b><br><small>${parse(p.b).toLocaleDateString('pt-BR')}</small></span><button data-e="${p.id}" aria-label="Editar ${esc(p.n)}">Editar</button><button data-x="${p.id}" aria-label="Remover ${esc(p.n)}">Remover</button></li>`).join('');
+ $('nasc').max=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`}
+function trip(){
+ const now=today().getFullYear(),P=S.people,A=P.map(p=>ty-parse(p.b).getFullYear()),mx=Math.max(1,...A);
+ $('yT').textContent=ty+(ty===now?' (este ano)':'');
+ $('bars').innerHTML=P.map((p,i)=>`<div class="bar"><span>${esc(p.n)}</span><div>${A[i]<0?'Ainda não nasceu':`<i style="width:calc((100% - 78px)*${A[i]/mx})"></i><b>${A[i]?pl(A[i],'ano','anos'):'Nasceu!'}</b>`}</div></div>`).join('');
+ // compara a pessoa escolhida com quem está brincando ou, se for a mesma, com a próxima mais velha
+ const by=[...P].sort((a,b)=>a.b<b.b?-1:1),k=by.findIndex(p=>p.id===pid),q=by[k],w=q&&me()&&me()!==q?me():by[k-1]??by[k+1];let s='';
+ if(q&&w){const[a,b]=q.b<=w.b?[q,w]:[w,q],x=parse(a.b),y=parse(b.b),m=months(x,y);s=a.b===b.b?`${a.n} e ${b.n} nasceram no mesmo dia e sempre terão a mesma idade.`:`${a.n} nasceu ${m?ym(m):pl(gap(x,y),'dia','dias')} antes de ${b.n}. Os dois crescem juntos, então essa diferença nunca muda.`.replace('Os dois crescem juntos','O tempo passa igual para todos')}
+ $('yP').textContent=s}
+$('who').onclick=e=>{const b=e.target.closest('button');if(b){pid=+b.dataset.id;ages();$('who').querySelector('[aria-pressed=true]').focus()}};
+$('yr').oninput=e=>{ty=+e.target.value;trip()};
+const reset=()=>{edit=0;$('form').reset();$('save').textContent='Adicionar';$('cancel').hidden=true};
+$('cancel').onclick=reset;
+const redraw=()=>{const c=S.cur;norm();ages();month();year();profs();if(R&&S.cur!==c)start()};
+$('nasc').onchange=e=>{if(!edit&&e.target.value)$('joga').checked=kid(e.target.value)};
+$('form').onsubmit=e=>{e.preventDefault();const n=$('nome').value.trim(),b=$('nasc').value;if(!n||!b)return;
+ const p=S.people.find(p=>p.id===edit);
+ const play=$('joga').checked;
+ if(p){p.n=n;p.b=b;p.play=play;delete p.ex;pid=p.id}else{S.people=S.people.filter(p=>!p.ex);pid=Date.now();S.people.push({id:pid,n,b,play,lv:lvOf(b),st:0})}
+ reset();redraw();keep()};
+$('fam').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.e){const p=S.people.find(p=>p.id===+b.dataset.e);edit=p.id;$('nome').value=p.n;$('nasc').value=p.b;$('joga').checked=p.play;$('save').textContent='Salvar mudança';$('cancel').hidden=false;$('nome').focus();return}
+ if(b.dataset.sure){S.people=S.people.filter(p=>p.id!==+b.dataset.x);if(edit===+b.dataset.x)reset();redraw();keep()}
+ else{b.dataset.sure=1;b.textContent='Remover mesmo?'}};
+
+// ---------- desafio ----------
+const NM=['Ana','Bia','Clara','Duda','Eva','Júlia'];
+const dn=i=>cap(DS[(i+7)%7]),mn=i=>cap(MS[(i+12)%12]);
+const Q=(q,a,wrong,tip)=>({q,a:String(a),o:shuf([...new Set([a,...wrong].map(String))]),tip});
+const near=(n,min=0)=>shuf([n-1,n+1,n+2,n-2].filter(x=>x>=min)).slice(0,2);
+const GEN=[[
+ ()=>Q('O que aparece no céu quando fica de noite?','A lua',['O sol','O arco-íris'],'Quando o sol vai embora, fica escuro e vemos a lua e as estrelas.'),
+ ()=>Q('O que a gente faz primeiro, de manhã?','Acordar',['Jantar','Almoçar'],'O dia começa quando a gente acorda.'),
+ ()=>{const i=rnd(0,6);return Q(`Que dia vem depois de ${DS[i]}?`,dn(i+1),[dn(i-1),dn(i+3)],`Diga em ordem: ${DS[i]}, ${DS[(i+1)%7]}.`)},
+ ()=>{const[a,b]=shuf(NM),x=rnd(3,6);return Q(`${a} tem ${x} anos. ${b} tem ${x+2} anos. Quem é mais velha?`,b,[a],`${x+2} é maior que ${x}. Quem tem mais anos é mais velha.`)},
+ ()=>{const x=rnd(3,6);return Q(`${pick(NM)} tem ${x} anos. Quantos anos vai completar no próximo aniversário?`,x+1,[x,x+3],`Em cada aniversário, soma 1: depois do ${x} vem o ${x+1}.`)},
+ ()=>Q('Quando acontece o café da manhã?','De manhã',['De tarde','De noite'],'O nome já ajuda: café da manhã!'),
+ ()=>Q('O que demora mais para passar?','Um ano',['Um dia','Uma semana'],'Um ano tem muitos dias e muitas semanas.')
+],[
+ ()=>Q('Quantos dias tem uma semana?',7,[5,10],'Conte: domingo, segunda, terça, quarta, quinta, sexta e sábado.'),
+ ()=>Q('Quantos meses tem um ano?',12,[10,7],'De janeiro até dezembro são 12 meses.'),
+ ()=>{const i=rnd(0,11);return Q(`Que mês vem depois de ${MS[i]}?`,mn(i+1),[mn(i-1),mn(i+3)],`Diga em ordem: ${MS[i]}, ${MS[(i+1)%12]}.`)},
+ ()=>{const i=rnd(0,6);return Q(`Se hoje é ${DS[i]}, que dia foi ontem?`,dn(i-1),[dn(i+1),dn(i+3)],`Ontem é o dia que vem antes. Antes de ${DS[i]} vem ${DS[(i+6)%7]}.`)},
+ ()=>{const x=rnd(5,8),k=rnd(2,4);return Q(`${pick(NM)} tem ${x} anos hoje. Quantos anos terá daqui a ${k} anos?`,x+k,near(x+k),`Conte ${k} a partir do ${x}: ${Array.from({length:k},(_,j)=>x+j+1).join(', ')}.`)},
+ ()=>{const i=rnd(1,4);return Q(`Hoje é ${DS[i]}. Que dia será daqui a 2 dias?`,dn(i+2),[dn(i+1),dn(i+3)],`Um dia depois é ${DS[i+1]}. Mais um, ${DS[i+2]}.`)},
+ ()=>Q('Qual é a ordem do menor para o maior?','Dia, semana, mês, ano',['Ano, dia, mês, semana','Semana, dia, ano, mês'],'7 dias fazem uma semana. Mais de 4 semanas fazem quase todos os meses. 12 meses fazem um ano.'.replace('Mais de 4 semanas fazem quase todos os meses.','Um mês tem 4 semanas ou um pouquinho mais.'))
+],[
+ ()=>{const w=rnd(2,5);return Q(`Quantos dias há em ${w} semanas?`,w*7,[w*7-7,w*7+2],`Cada semana tem 7 dias: ${w} × 7 = ${w*7}.`)},
+ ()=>{const b=Y0-rnd(6,9),y=Y0+rnd(2,6);return Q(`${pick(NM)} nasceu em ${b}. Que idade vai completar em ${y}?`,y-b,near(y-b),`Ano do aniversário menos ano do nascimento: ${y} − ${b} = ${y-b}.`)},
+ ()=>{const[a,b]=shuf(NM),x=rnd(6,9),d=rnd(2,4),k=rnd(5,10);return Q(`${a} é ${d} anos mais velha que ${b}. Quando ${b} completar ${x+k} anos, qual será a diferença de idade entre as duas?`,`${d} anos`,[`${d+k} anos`,`${d-1} ${d===2?'ano':'anos'}`],'As duas envelhecem juntas. A diferença nunca muda.')},
+ ()=>{const m=pick([0,2,3,4,5,6,7,8,9,10,11]),n=dim(2025,m);return Q(`Quantos dias tem ${MS[m]}?`,n,[n===30?31:30,28],`${cap(MS[m])} tem ${n} dias. Confira na roda do ano.`)},
+ ()=>{const a=rnd(3,12),k=rnd(5,14),m=rnd(0,11);return Q(`Hoje é dia ${a} de ${MS[m]}. A festa é no dia ${a+k}. Quantas noites falta dormir?`,k,near(k),`${a+k} − ${a} = ${k}.`)},
+ ()=>{const y=rnd(2,4);return Q(`Quantos meses há em ${y} anos?`,y*12,[y*10,y*12+6],`Cada ano tem 12 meses: ${y} × 12 = ${y*12}.`)},
+ ()=>Q('O que o ano bissexto tem de diferente?','Um dia a mais em fevereiro',['Um mês a mais','Uma semana a mais'],'No ano bissexto, fevereiro tem 29 dias e o ano tem 366.')
+]];
+var R;
+const star=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.500 7 .9-5.200 4.900 1.300 7L12 17.900 5.900 21.300l1.300-7L2 9.400l7-.9z" fill="${on?'#ffd447':'#fff'}" stroke="#1d2a57" stroke-width="1.500" stroke-linejoin="round"/></svg>`;
+function start(){R={i:0,s:[],miss:0,done:0,qs:shuf(GEN[level()]).slice(0,5).map(g=>g())};
+ $('lv').innerHTML=['Começando','Já sei um pouco','Sou craque'].map((n,i)=>`<button data-i="${i}" aria-pressed="${i===level()}">${n}</button>`).join('');profs();ask()}
+const paint=()=>{$('stz').innerHTML=R.qs.map((_,i)=>star(R.s[i])).join('');$('stz').setAttribute('role','img');$('stz').setAttribute('aria-label',pl(R.s.filter(Boolean).length,'estrela','estrelas'))};
+function ask(){const q=R.qs[R.i];R.miss=0;R.done=0;paint();$('qN').textContent=`Pergunta ${R.i+1} de 5`;$('qT').textContent=q.q;$('fb').textContent='';$('next').hidden=true;
+ $('opts').innerHTML=q.o.map(o=>`<button data-v="${esc(o)}">${esc(o)}</button>`).join('')}
+$('lv').onclick=e=>{const b=e.target.closest('button');if(b){const v=+b.dataset.i;if(me())me().lv=v;else S.level=v;keep();start()}};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b||R.done||b.disabled)return;const q=R.qs[R.i];
+ if(b.dataset.v===q.a){R.done=1;R.s[R.i]=!R.miss;if(!R.miss&&me()){me().st++;keep();profs()}b.className='ok';for(const x of $('opts').children)x.disabled=true;paint();
+  $('fb').textContent=R.miss?'Agora sim! '+q.tip:'Acertou de primeira e ganhou uma estrela!';$('next').textContent=R.i<4?'Próxima pergunta':'Ver resultado';$('next').hidden=false;$('next').focus()}
+ else{R.miss++;b.className='no';b.disabled=true;$('fb').textContent='Ainda não. Dica: '+q.tip}};
+$('next').onclick=()=>{
+ if(R.i>4){start();return}
+ R.i++;if(R.i<5){ask();return}
+ const n=R.s.filter(Boolean).length;$('opts').innerHTML='';$('qN').textContent='Fim do desafio';$('qT').textContent=`Você ganhou ${pl(n,'estrela','estrelas')} de 5.`;
+ $('fb').textContent=n===5?'Acertou tudo de primeira! Que tal o próximo nível?':'Jogue de novo para ganhar mais estrelas.';$('next').textContent='Jogar de novo'};
+
+// ---------- telas ----------
+const V=['dia','semana','mes','ano','idades','desafio'];
+function route(){const v=V.includes(location.hash.slice(1))?location.hash.slice(1):'dia';stop();synth?.cancel();
+ for(const s of V)$(s).hidden=s!==v;for(const a of $$('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)}
+addEventListener('hashchange',route);
+function boot(d){
+ if(d?.S){adopt(d.S);days=d.days|0;pid=S.people[0]?.id}
+ day(9);dayN();week();redraw();start();
+ if(d?.R&&d.S?.cur===S.cur){R=d.R;if(R.i<5&&!R.done)ask();else start()}
+ if(d?.f){$('nome').value=d.f[0];$('nasc').value=d.f[1];$('joga').checked=!!d.f[2];if(d.edit){edit=d.edit;$('save').textContent='Salvar mudança';$('cancel').hidden=false}}
+ keep();route()}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S,days,R,edit,f:[$('nome').value,$('nasc').value,$('joga').checked]}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
